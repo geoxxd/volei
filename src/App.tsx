@@ -3,7 +3,6 @@ import { TopBanner } from './components/TopBanner';
 import { Hero } from './components/Hero';
 import { AppPreviewCarousel } from './components/AppPreviewCarousel';
 import { HowToReceive } from './components/HowToReceive';
-import { DiagramasAnimados } from './components/DiagramasAnimados';
 import { TrainerTestimonials } from './components/TrainerTestimonials';
 import { Features } from './components/Features';
 import { Bonuses } from './components/Bonuses';
@@ -33,7 +32,6 @@ export default function App() {
       <AppPreviewCarousel />
 
       {/* 3. DIAGRAMAS ANIMADOS */}
-      <DiagramasAnimados />
 
       {/* 3.05 COMO VOCÊ RECEBE O ACESSO */}
       <HowToReceive />
