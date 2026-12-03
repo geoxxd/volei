@@ -23,7 +23,7 @@ export const Guarantee: React.FC = () => {
               TESTE NA AREIA POR 7 DIAS
             </h2>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
-              Aplique os exercícios nas suas aulas durante 7 dias. Se não servir para a sua turma, devolvemos 100% do valor. Sem burocracia e sem perguntas.
+              Use os exercícios nas suas aulas durante 7 dias. Se achar que não serve para a sua turma, é só mandar uma mensagem no nosso WhatsApp dizendo "quero o reembolso". A gente devolve 100% do valor, sem pedir explicação e sem enrolação.
             </p>
           </div>
         </div>
