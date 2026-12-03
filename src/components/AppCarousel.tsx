@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import tela1 from '../assets/images/app/tela-1-inicio.webp';
 import tela2 from '../assets/images/app/tela-2-aquecimento.webp';
 import tela3 from '../assets/images/app/tela-3-como-fazer.webp';
-import tela4 from '../assets/images/app/tela-4a-saque.webp';
+import tela4 from '../assets/images/app/tela-4c-side-out.webp';
 import tela5 from '../assets/images/app/tela-5-buscar.webp';
 import tela6 from '../assets/images/app/tela-6-sozinho-dupla.webp';
 import tela7 from '../assets/images/app/tela-7-salvos.webp';
@@ -20,7 +20,7 @@ const SLIDES: SlideItem[] = [
   { id: 1, src: tela1, alt: 'Tela inicial do app Código da Areia, com 240 exercícios para treinar na areia' },
   { id: 2, src: tela2, alt: 'Lista de exercícios de aquecimento, organizada por nível' },
   { id: 3, src: tela3, alt: 'Exercício aberto com a aba Como fazer: objetivo, como montar e passo a passo' },
-  { id: 4, src: tela4, alt: 'Exercício de saque viagem nas diagonais com o desenho animado da quadra' },
+  { id: 4, src: tela4, alt: 'Exercício de side-out completo com o desenho animado da quadra' },
   { id: 5, src: tela5, alt: 'Busca de exercícios com filtro por nível' },
   { id: 6, src: tela6, alt: 'Categoria Sozinho/Dupla com rotinas para treinar sem professor' },
   { id: 7, src: tela7, alt: 'Lista de exercícios salvos' },
