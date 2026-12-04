@@ -11,6 +11,15 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        // Página principal (/) e versão de teste A/B (/v2)
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          v2: path.resolve(__dirname, 'v2/index.html'),
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.

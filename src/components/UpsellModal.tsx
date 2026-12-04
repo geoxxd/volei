@@ -1,3 +1,4 @@
+import { useVariante } from '../variante';
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { LINKS } from '../config/links';
@@ -9,6 +10,7 @@ interface UpsellModalProps {
 }
 
 export const UpsellModal: React.FC<UpsellModalProps> = ({ isOpen, onClose }) => {
+  const { garantiaDias } = useVariante();
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -95,7 +97,7 @@ export const UpsellModal: React.FC<UpsellModalProps> = ({ isOpen, onClose }) => 
           </div>
           <div className="flex items-start gap-2 text-xs sm:text-sm text-slate-800 font-semibold">
             <span className="text-emerald-600 font-bold shrink-0">✅</span>
-            <span><strong>Acesso Vitalício:</strong> novos treinos entram no app + 7 dias de garantia</span>
+            <span><strong>Acesso Vitalício:</strong> novos treinos entram no app + {garantiaDias} dias de garantia</span>
           </div>
           <div className="flex items-start gap-2 text-xs sm:text-sm text-emerald-700 font-bold">
             <span className="shrink-0">💬</span>

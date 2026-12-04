@@ -1,7 +1,9 @@
+import { useVariante } from '../variante';
 import React from 'react';
 import { scrollToPlanos } from '../utils/utm';
 
 export const Closing: React.FC = () => {
+  const { garantiaDias } = useVariante();
   return (
     <section className="py-14 sm:py-20 px-4 bg-[#EFE9DC]/60 text-center border-t border-[#E2DBC9]">
       <div className="max-w-3xl mx-auto space-y-4">
@@ -27,7 +29,7 @@ export const Closing: React.FC = () => {
 
         {/* Abaixo */}
         <div className="pt-2 text-xs sm:text-sm font-bold text-slate-600">
-          Acesso imediato • 7 dias de garantia
+          Acesso imediato • {garantiaDias} dias de garantia
         </div>
       </div>
     </section>

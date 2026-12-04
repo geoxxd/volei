@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { LINKS } from '../config/links';
 import { buildUrlWithParams } from '../utils/utm';
+import { useVariante } from '../variante';
 
 interface PricingProps {
   onOpenUpsell: () => void;
 }
 
 export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
+  const { garantiaDias, cardsClicaveis } = useVariante();
   // O HTML vem pré-renderizado sem os parâmetros do anúncio; eles entram
   // no link assim que a página carrega no celular (para a Lowtrack rastrear).
   const [checkout24Url, setCheckout24Url] = useState<string>(LINKS.CHECKOUT_24);
@@ -29,7 +31,11 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
       <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-4xl mx-auto">
         
         {/* ================= CARD BÁSICO ================= */}
-        <div className="order-2 md:order-1 rounded-3xl bg-white border border-[#E2DBC9] p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+        <CardBasico
+          clicavel={cardsClicaveis}
+          onClick={onOpenUpsell}
+          className="order-2 md:order-1 rounded-3xl bg-white border border-[#E2DBC9] p-6 sm:p-8 flex flex-col justify-between shadow-sm"
+        >
           <div>
             <span className="inline-block mb-2 text-xs font-black uppercase tracking-wide px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
               📄 VERSÃO PDF
@@ -67,7 +73,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
               </li>
               <li className="flex items-start gap-2 text-slate-800 font-medium">
                 <span className="text-emerald-600 font-bold shrink-0">✅</span>
-                <span>Acesso vitalício + garantia de 7 dias</span>
+                <span>Acesso vitalício + garantia de {garantiaDias} dias</span>
               </li>
 
               {/* Disabled / Strikethrough items */}
@@ -96,12 +102,21 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
 
           <div className="mt-8 pt-4 border-t border-slate-200">
             {/* Botão abre o Pop-up (Seção 11) */}
-            <button
-              onClick={onOpenUpsell}
-              className="w-full py-4 px-6 rounded-2xl bg-[#0E4B75] hover:bg-[#093554] text-white font-bold text-sm sm:text-base tracking-wide transition-all active:scale-[0.98] cursor-pointer shadow-md"
-            >
-              COMEÇAR COM O BÁSICO
-            </button>
+            {cardsClicaveis ? (
+              <div
+                role="button"
+                className="w-full text-center py-4 px-6 rounded-2xl bg-[#0E4B75] hover:bg-[#093554] text-white font-bold text-sm sm:text-base tracking-wide transition-all active:scale-[0.98] cursor-pointer shadow-md"
+              >
+                COMEÇAR COM O BÁSICO
+              </div>
+            ) : (
+              <button
+                onClick={onOpenUpsell}
+                className="w-full py-4 px-6 rounded-2xl bg-[#0E4B75] hover:bg-[#093554] text-white font-bold text-sm sm:text-base tracking-wide transition-all active:scale-[0.98] cursor-pointer shadow-md"
+              >
+                COMEÇAR COM O BÁSICO
+              </button>
+            )}
 
             {/* Destaque abaixo do card básico */}
             <div className="mt-3 text-center">
@@ -110,10 +125,13 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
               </span>
             </div>
           </div>
-        </div>
+        </CardBasico>
 
         {/* ================= CARD COMPLETO ================= */}
-        <div className="order-1 md:order-2 rounded-3xl bg-white border-3 border-[#FF9F1C] p-6 sm:p-8 flex flex-col justify-between shadow-[0_10px_35px_rgba(255,159,28,0.22)] relative md:-translate-y-2">
+        <CardCompleto
+          href={cardsClicaveis ? checkout24Url : undefined}
+          className="order-1 md:order-2 rounded-3xl bg-white border-3 border-[#FF9F1C] p-6 sm:p-8 flex flex-col justify-between shadow-[0_10px_35px_rgba(255,159,28,0.22)] relative md:-translate-y-2"
+        >
           
           {/* Selo no topo */}
           <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
@@ -200,19 +218,22 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
               </li>
               <li className="flex items-start gap-2 text-[#0E4B75] font-black">
                 <span className="shrink-0">⚡</span>
-                <span>Acesso vitalício + garantia de 7 dias</span>
+                <span>Acesso vitalício + garantia de {garantiaDias} dias</span>
               </li>
             </ul>
           </div>
 
           <div className="mt-8 pt-4 border-t border-slate-200">
             {/* Botão de compra direto para LINK_CHECKOUT_24 */}
-            <a
-              href={checkout24Url}
-              className="block w-full text-center py-4 sm:py-5 px-6 rounded-2xl bg-gradient-to-r from-[#FF4A3F] via-[#FF3B2F] to-[#FF4A3F] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-xl hover:brightness-105 active:scale-[0.98] transition-all animate-pulse-cta uppercase border-b-4 border-[#C92A20]"
-            >
-              QUERO OS 240 EXERCÍCIOS
-            </a>
+            {cardsClicaveis ? (
+              <div role="button" className="block w-full text-center py-4 sm:py-5 px-6 rounded-2xl bg-gradient-to-r from-[#FF4A3F] via-[#FF3B2F] to-[#FF4A3F] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-xl hover:brightness-105 active:scale-[0.98] transition-all animate-pulse-cta uppercase border-b-4 border-[#C92A20]">
+                QUERO OS 240 EXERCÍCIOS
+              </div>
+            ) : (
+              <a href={checkout24Url} className="block w-full text-center py-4 sm:py-5 px-6 rounded-2xl bg-gradient-to-r from-[#FF4A3F] via-[#FF3B2F] to-[#FF4A3F] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-xl hover:brightness-105 active:scale-[0.98] transition-all animate-pulse-cta uppercase border-b-4 border-[#C92A20]">
+                QUERO OS 240 EXERCÍCIOS
+              </a>
+            )}
 
             {/* Abaixo do botão: Economia real de R$ 117 */}
             <div className="mt-2.5 text-center text-xs font-black text-emerald-800 bg-emerald-50 py-1 px-3 rounded-full border border-emerald-200">
@@ -220,12 +241,39 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
             </div>
 
             <div className="mt-2 text-center text-xs text-slate-500 font-medium flex items-center justify-center gap-1.5">
-              <span>🔒 Compra 100% segura • 7 dias de garantia</span>
+              <span>🔒 Compra 100% segura • {garantiaDias} dias de garantia</span>
             </div>
           </div>
-        </div>
+        </CardCompleto>
 
       </div>
     </section>
   );
 };
+
+/** Card do plano básico: na /v2 o card inteiro é clicável e abre o pop-up de upgrade. */
+const CardBasico: React.FC<{ clicavel: boolean; onClick: () => void; className: string; children: React.ReactNode }> = ({ clicavel, onClick, className, children }) =>
+  clicavel ? (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onClick}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } }}
+      className={`${className} cursor-pointer`}
+      style={{ display: 'flex', textDecoration: 'none', cursor: 'pointer' }}
+    >
+      {children}
+    </div>
+  ) : (
+    <div className={className}>{children}</div>
+  );
+
+/** Card do plano completo: na /v2 o card inteiro é um link para o checkout. */
+const CardCompleto: React.FC<{ href?: string; className: string; children: React.ReactNode }> = ({ href, className, children }) =>
+  href ? (
+    <a href={href} className={`${className} text-inherit`} style={{ display: 'flex', textDecoration: 'none', cursor: 'pointer', color: 'inherit' }}>
+      {children}
+    </a>
+  ) : (
+    <div className={className}>{children}</div>
+  );

@@ -1,3 +1,4 @@
+import { useVariante } from '../variante';
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { EMAIL_SUPORTE } from '../config/links';
@@ -34,11 +35,12 @@ const FAQ_DATA: FaqItem[] = [
   },
   {
     question: 'Como funciona a garantia?',
-    answer: 'Você tem 7 dias para testar. Se não gostar, é só chamar o suporte pelo e-mail ' + EMAIL_SUPORTE + ' e devolvemos todo o valor.',
+    answer: 'Você tem {DIAS} dias para testar. Se não gostar, é só chamar o suporte pelo e-mail ' + EMAIL_SUPORTE + ' e devolvemos todo o valor.',
   },
 ];
 
 export const Faq: React.FC = () => {
+  const { garantiaDias } = useVariante();
   const [openIndices, setOpenIndices] = useState<number[]>([0]);
 
   const toggleIndex = (index: number) => {
@@ -58,7 +60,8 @@ export const Faq: React.FC = () => {
 
       {/* Accordion List */}
       <div className="mt-8 space-y-3">
-        {FAQ_DATA.map((item, idx) => {
+        {FAQ_DATA.map((original, idx) => {
+          const item = { ...original, answer: original.answer.replace('{DIAS}', String(garantiaDias)) };
           const isOpen = openIndices.includes(idx);
           return (
             <div
