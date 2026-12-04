@@ -23,7 +23,7 @@ const BONUSES: BonusItem[] = [
     name: 'Planejamento Semanal da Areia',
     shortName: 'Planejamento semanal',
     desc: 'Saiba qual fundamento trabalhar em cada dia da semana, separado por nível da turma.',
-    originalPrice: 'R$ 67',
+    originalPrice: 'R$ 27',
     icon: '📅',
     image: bonus01,
   },
@@ -32,7 +32,7 @@ const BONUSES: BonusItem[] = [
     name: 'Aulas Montadas: 30 aulas de 1 hora',
     shortName: '30 aulas montadas',
     desc: 'Do aquecimento ao jogo final, na sequência certa. É só abrir e seguir.',
-    originalPrice: 'R$ 47',
+    originalPrice: 'R$ 27',
     icon: '📋',
     image: bonus02,
   },
@@ -41,7 +41,7 @@ const BONUSES: BonusItem[] = [
     name: 'Turma Mista e Aula Particular',
     shortName: 'Turma mista e particular',
     desc: 'Ajuste cada exercício ao nível e ao número de alunos, de 1 aluno até a turma cheia.',
-    originalPrice: 'R$ 37',
+    originalPrice: 'R$ 17',
     icon: '👥',
     image: bonus03,
   },
@@ -50,7 +50,7 @@ const BONUSES: BonusItem[] = [
     name: 'Plano de Evolução de 12 Semanas',
     shortName: 'Plano de 12 semanas',
     desc: 'Um caminho pronto para levar a turma do fundamento ao jogo, semana a semana.',
-    originalPrice: 'R$ 97',
+    originalPrice: 'R$ 29',
     isNew: true,
     icon: '🚀',
     image: bonus04,
@@ -60,7 +60,7 @@ const BONUSES: BonusItem[] = [
     name: 'Ficha de Evolução do Aluno',
     shortName: 'Ficha de evolução',
     desc: 'Avalie cada aluno por fundamento e mostre para ele o quanto já melhorou.',
-    originalPrice: 'R$ 57',
+    originalPrice: 'R$ 17',
     isNew: true,
     icon: '📈',
     image: bonus05,
@@ -158,7 +158,7 @@ export const Bonuses: React.FC = () => {
               Valor total dos bônus
             </span>
             <span className="text-right">
-              <span className="block text-sm font-bold text-slate-400 line-through">R$ 305</span>
+              <span className="block text-sm font-bold text-slate-400 line-through">R$ 117</span>
               <span className="block text-2xl sm:text-3xl font-black text-emerald-600 leading-none">R$ 0,00</span>
             </span>
           </div>
