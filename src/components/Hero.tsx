@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import { scrollToPlanos } from '../utils/utm';
 
-const VIDEO_SRC = 'https://i.imgur.com/OMJXWWc.mp4';
+import VIDEO_SRC from '../assets/hero/video-topo.mp4';
+import CAPA_SRC from '../assets/hero/capa-topo.webp';
 
 export const Hero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -92,7 +93,7 @@ export const Hero: React.FC = () => {
           
           <video
             ref={videoRef}
-            poster="https://i.imgur.com/OMJXWWc.jpg"
+            poster={CAPA_SRC}
             preload="none"
             width={720}
             height={1280}
