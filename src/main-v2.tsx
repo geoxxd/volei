@@ -2,6 +2,9 @@ import {createRoot, hydrateRoot} from 'react-dom/client';
 import App from './AppV2.tsx';
 import '@fontsource-variable/inter/wght.css';
 import './index.css';
+import {iniciarBackRedirect} from './utils/backRedirect';
+
+iniciarBackRedirect();
 
 const root = document.getElementById('root')!;
 

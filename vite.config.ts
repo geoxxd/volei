@@ -13,10 +13,11 @@ export default defineConfig(() => {
     },
     build: {
       rollupOptions: {
-        // Página principal (/) e versão de teste A/B (/v2)
+        // Página principal (/), versão de teste A/B (/v2) e a roleta do back redirect da /v2 (/v2/roleta)
         input: {
           main: path.resolve(__dirname, 'index.html'),
           v2: path.resolve(__dirname, 'v2/index.html'),
+          roleta: path.resolve(__dirname, 'v2/roleta/index.html'),
         },
       },
     },

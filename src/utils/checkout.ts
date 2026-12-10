@@ -36,10 +36,11 @@ function navegar(destino: string) {
   link.click();
 }
 
-export function irParaCheckout(e: React.MouseEvent<HTMLAnchorElement>) {
+/** Serve para os links em React e para links comuns (roleta), por isso aceita os dois tipos de clique. */
+export function irParaCheckout(e: React.MouseEvent<HTMLAnchorElement> | MouseEvent) {
   // Ctrl/Cmd+clique, botão do meio etc.: deixa o navegador abrir em outra aba.
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const destino = e.currentTarget.href;
+  const destino = (e.currentTarget as HTMLAnchorElement | null)?.href;
   // Sem o pixel (bloqueador de anúncio, falha de rede) não há o que esperar.
   if (!destino || !window.LowTrack || typeof PerformanceObserver === 'undefined') return;
 
