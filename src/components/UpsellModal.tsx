@@ -3,6 +3,7 @@ import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { LINKS } from '../config/links';
 import { buildUrlWithParams } from '../utils/utm';
+import { irParaCheckout } from '../utils/checkout';
 
 interface UpsellModalProps {
   isOpen: boolean;
@@ -108,6 +109,7 @@ export const UpsellModal: React.FC<UpsellModalProps> = ({ isOpen, onClose }) => 
         {/* Botão principal (grande, cor de destaque: Coral) */}
         <a
           href={checkout15Url}
+          onClick={irParaCheckout}
           className="block w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#FF4A3F] via-[#FF3B2F] to-[#FF4A3F] text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl hover:brightness-105 active:scale-[0.98] transition-all animate-pulse-cta uppercase border-b-4 border-[#C92A20] cursor-pointer"
         >
           SIM, QUERO OS 240 POR R$ 15
@@ -117,6 +119,7 @@ export const UpsellModal: React.FC<UpsellModalProps> = ({ isOpen, onClose }) => 
         <div className="mt-4">
           <a
             href={checkout10Url}
+            onClick={irParaCheckout}
             className="text-[11px] sm:text-xs text-slate-500 hover:text-slate-800 underline transition-colors cursor-pointer font-medium"
           >
             Não, quero só o básico de R$ 10

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { LINKS } from '../config/links';
 import { buildUrlWithParams } from '../utils/utm';
+import { irParaCheckout } from '../utils/checkout';
 import { useVariante } from '../variante';
 
 interface PricingProps {
@@ -230,7 +231,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
                 QUERO OS 240 EXERCÍCIOS
               </div>
             ) : (
-              <a href={checkout24Url} className="block w-full text-center py-4 sm:py-5 px-6 rounded-2xl bg-gradient-to-r from-[#FF4A3F] via-[#FF3B2F] to-[#FF4A3F] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-xl hover:brightness-105 active:scale-[0.98] transition-all animate-pulse-cta uppercase border-b-4 border-[#C92A20]">
+              <a href={checkout24Url} onClick={irParaCheckout} className="block w-full text-center py-4 sm:py-5 px-6 rounded-2xl bg-gradient-to-r from-[#FF4A3F] via-[#FF3B2F] to-[#FF4A3F] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-xl hover:brightness-105 active:scale-[0.98] transition-all animate-pulse-cta uppercase border-b-4 border-[#C92A20]">
                 QUERO OS 240 EXERCÍCIOS
               </a>
             )}
@@ -271,7 +272,7 @@ const CardBasico: React.FC<{ clicavel: boolean; onClick: () => void; className: 
 /** Card do plano completo: na /v2 o card inteiro é um link para o checkout. */
 const CardCompleto: React.FC<{ href?: string; className: string; children: React.ReactNode }> = ({ href, className, children }) =>
   href ? (
-    <a href={href} className={`${className} text-inherit`} style={{ display: 'flex', textDecoration: 'none', cursor: 'pointer', color: 'inherit' }}>
+    <a href={href} onClick={irParaCheckout} className={`${className} text-inherit`} style={{ display: 'flex', textDecoration: 'none', cursor: 'pointer', color: 'inherit' }}>
       {children}
     </a>
   ) : (
