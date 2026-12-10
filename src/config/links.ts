@@ -16,7 +16,7 @@ export const LINKS = {
   CHECKOUT_15: 'https://pay.lowify.com.br/go.php?offer=e02f6178',
 
   // Checkout do Plano Completo com 240 exercícios + bônus (R$ 24)
-  CHECKOUT_24: 'https://pay.lowify.com.br/go.php?offer=ff641e69',
+  CHECKOUT_24: 'https://pay.lowify.com.br/go.php?offer=64dfcf02',
 
   // Link do WhatsApp de suporte (ex: https://wa.me/5511999999999?text=...)
   WHATSAPP: 'https://wa.me/5500000000000?text=Ol%C3%A1%21+Tenho+d%C3%BAvidas+sobre+o+C%C3%B3digo+da+Areia',
