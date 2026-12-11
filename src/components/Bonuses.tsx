@@ -72,7 +72,7 @@ const BONUSES: BonusItem[] = [
     shortName: 'Montar aula',
     desc: 'Deixe o app montar a aula pronta pra você ou monte você mesmo, do seu jeito.',
     originalPrice: 'R$ 37',
-    comingSoon: true,
+    isNew: true,
     icon: '🪄',
   },
 ];
@@ -91,7 +91,7 @@ export const Bonuses: React.FC = () => {
 
         {/* Título */}
         <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-tight">
-          LEVE HOJE <span className="text-[#FFC145]">+ 5 BÔNUS</span> GRÁTIS
+          LEVE HOJE <span className="text-[#FFC145]">+ 6 BÔNUS</span> GRÁTIS
         </h2>
         <p className="mt-3 text-sm sm:text-base text-slate-300 font-medium">
           Tudo o que fecha a sua rotina de professor, do planejamento da semana à evolução de cada aluno.
@@ -180,7 +180,7 @@ export const Bonuses: React.FC = () => {
               Valor total dos bônus
             </span>
             <span className="text-right">
-              <span className="block text-sm font-bold text-slate-400 line-through">R$ 117</span>
+              <span className="block text-sm font-bold text-slate-400 line-through">R$ 154</span>
               <span className="block text-2xl sm:text-3xl font-black text-emerald-600 leading-none">R$ 0,00</span>
             </span>
           </div>
@@ -192,7 +192,7 @@ export const Bonuses: React.FC = () => {
             onClick={scrollToPlanos}
             className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#FF4A3F] via-[#FF3B2F] to-[#FF4A3F] text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl hover:brightness-105 active:scale-[0.98] transition-all animate-pulse-cta cursor-pointer uppercase border-b-4 border-[#C92A20]"
           >
-            QUERO OS 5 BÔNUS JUNTO
+            QUERO OS 6 BÔNUS JUNTO
           </button>
           <div className="text-xs sm:text-sm font-bold text-slate-300 flex items-center justify-center gap-4 pt-1">
             <span>⚡ Acesso imediato</span>

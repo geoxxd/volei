@@ -169,10 +169,6 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
             {/* Features list */}
             <ul className="mt-6 space-y-2 text-xs sm:text-sm text-left">
               <li className="flex items-start gap-2 text-slate-950 font-bold">
-                <span className="text-[#FF9F1C] font-bold shrink-0">🆕</span>
-                <span>Montar Aula <span className="align-middle text-[10px] font-black uppercase tracking-wide bg-[#0E4B75] text-white px-1.5 py-0.5 rounded">em breve</span>: deixe o app montar a aula pronta pra você ou monte você mesmo, do seu jeito</span>
-              </li>
-              <li className="flex items-start gap-2 text-slate-950 font-bold">
                 <span className="text-[#FF9F1C] font-bold shrink-0">✅</span>
                 <span>App no celular: escolha o exercício pelo nível e pelo número de alunos</span>
               </li>
@@ -216,6 +212,10 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
               <li className="flex items-start gap-2 text-[#D97706] font-bold">
                 <span className="shrink-0">🎁</span>
                 <span>Bônus 5: Ficha de Evolução do Aluno (R$ 17)</span>
+              </li>
+              <li className="flex items-start gap-2 text-[#D97706] font-bold">
+                <span className="shrink-0">🎁</span>
+                <span>Bônus 6: Montar Aula — monta a aula pronta pra você ou monte a sua (R$ 37) <span className="align-middle text-[10px] font-black uppercase tracking-wide bg-rose-500 text-white px-1.5 py-0.5 rounded-full">Novo</span></span>
               </li>
               <li className="flex items-start gap-2 text-emerald-700 font-bold">
                 <span className="shrink-0">💬</span>
