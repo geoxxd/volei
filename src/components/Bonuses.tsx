@@ -5,6 +5,7 @@ import bonus02 from '../assets/images/bonus-02-aulas.webp';
 import bonus03 from '../assets/images/bonus-03-turma-mista.webp';
 import bonus04 from '../assets/images/bonus-04-evolucao.webp';
 import bonus05 from '../assets/images/bonus-05-ficha.webp';
+import bonus06 from '../assets/images/bonus-06-montar-aula.webp';
 
 interface BonusItem {
   numberString: string;
@@ -74,6 +75,7 @@ const BONUSES: BonusItem[] = [
     originalPrice: 'R$ 37',
     isNew: true,
     icon: '🪄',
+    image: bonus06,
   },
 ];
 
