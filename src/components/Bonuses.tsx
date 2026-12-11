@@ -12,6 +12,7 @@ interface BonusItem {
   desc: string;
   originalPrice: string;
   isNew?: boolean;
+  comingSoon?: boolean;
   icon: string;
   image?: string;
   shortName: string;
@@ -64,6 +65,15 @@ const BONUSES: BonusItem[] = [
     isNew: true,
     icon: '📈',
     image: bonus05,
+  },
+  {
+    numberString: '06',
+    name: 'Montar Aula',
+    shortName: 'Montar aula',
+    desc: 'Deixe o app montar a aula pronta pra você ou monte você mesmo, do seu jeito.',
+    originalPrice: 'R$ 37',
+    comingSoon: true,
+    icon: '🪄',
   },
 ];
 
@@ -118,7 +128,11 @@ export const Bonuses: React.FC = () => {
 
               {/* Texto */}
               <div className="flex-1 min-w-0 py-0.5">
-                {bonus.isNew && (
+                {bonus.comingSoon ? (
+                  <span className="inline-block mb-1 text-[10px] font-black uppercase tracking-wider bg-[#FF9F1C] text-[#0B2A44] px-2 py-0.5 rounded-full">
+                    Em breve
+                  </span>
+                ) : bonus.isNew && (
                   <span className="inline-block mb-1 text-[10px] font-black uppercase tracking-wider bg-rose-500 text-white px-2 py-0.5 rounded-full">
                     Novo
                   </span>
@@ -130,12 +144,20 @@ export const Bonuses: React.FC = () => {
                   {bonus.desc}
                 </p>
                 <div className="mt-2 flex items-center gap-2">
-                  <span className="text-xs sm:text-sm font-semibold text-slate-400 line-through">
-                    {bonus.originalPrice}
-                  </span>
-                  <span className="text-[11px] sm:text-xs font-black uppercase tracking-wide bg-emerald-400 text-[#0B2A44] px-2 py-0.5 rounded-md">
-                    Hoje grátis
-                  </span>
+                  {bonus.comingSoon ? (
+                    <span className="text-[11px] sm:text-xs font-black uppercase tracking-wide bg-white/10 text-[#FFC145] border border-[#FFC145]/40 px-2 py-0.5 rounded-md">
+                      Chegando ao app
+                    </span>
+                  ) : (
+                    <>
+                      <span className="text-xs sm:text-sm font-semibold text-slate-400 line-through">
+                        {bonus.originalPrice}
+                      </span>
+                      <span className="text-[11px] sm:text-xs font-black uppercase tracking-wide bg-emerald-400 text-[#0B2A44] px-2 py-0.5 rounded-md">
+                        Hoje grátis
+                      </span>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -145,7 +167,7 @@ export const Bonuses: React.FC = () => {
         {/* Total em formato de "comprovante" */}
         <div className="mt-8 rounded-2xl bg-white text-left shadow-xl overflow-hidden">
           <div className="px-5 pt-5 pb-3 space-y-1.5 text-sm">
-            {BONUSES.map((bonus) => (
+            {BONUSES.filter((bonus) => !bonus.comingSoon).map((bonus) => (
               <div key={bonus.numberString} className="flex justify-between gap-3 text-slate-600">
                 <span className="truncate">Bônus {bonus.numberString} · {bonus.shortName}</span>
                 <span className="shrink-0 font-semibold">{bonus.originalPrice}</span>
