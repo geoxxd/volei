@@ -215,7 +215,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
               </li>
               <li className="flex items-start gap-2 text-[#D97706] font-bold">
                 <span className="shrink-0">🎁</span>
-                <span>Bônus 6: Montar Aula — monta a aula pronta pra você ou monte a sua (R$ 37) <span className="align-middle text-[10px] font-black uppercase tracking-wide bg-rose-500 text-white px-1.5 py-0.5 rounded-full">Novo</span></span>
+                <span>Bônus 6: Monte Sua Aula em Minutos (R$ 37) <span className="align-middle text-[10px] font-black uppercase tracking-wide bg-rose-500 text-white px-1.5 py-0.5 rounded-full">Novo</span></span>
               </li>
               <li className="flex items-start gap-2 text-emerald-700 font-bold">
                 <span className="shrink-0">💬</span>

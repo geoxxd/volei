@@ -5,7 +5,6 @@ import bonus02 from '../assets/images/bonus-02-renovacao.webp';
 import bonus03 from '../assets/images/bonus-03-turma-mista.webp';
 import bonus04 from '../assets/images/bonus-04-evolucao.webp';
 import bonus05 from '../assets/images/bonus-05-ficha.webp';
-import bonus06 from '../assets/images/bonus-06-montar-aula.webp';
 
 interface BonusItem {
   numberString: string;
@@ -70,13 +69,12 @@ const BONUSES: BonusItem[] = [
   },
   {
     numberString: '06',
-    name: 'Montar Aula',
-    shortName: 'Montar aula',
-    desc: 'Deixe o app montar a aula pronta pra você ou monte você mesmo, do seu jeito.',
+    name: 'Monte Sua Aula em Minutos',
+    shortName: 'Monte sua aula',
+    desc: 'Organize sua aula em minutos: escolha os exercícios, a ordem e o tempo, e já fica tudo montado e salvo pra usar na areia.',
     originalPrice: 'R$ 37',
     isNew: true,
-    icon: '🪄',
-    image: bonus06,
+    icon: '🗓️',
   },
 ];
 
