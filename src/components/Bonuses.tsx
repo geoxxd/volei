@@ -1,7 +1,6 @@
 import React from 'react';
 import { scrollToPlanos } from '../utils/utm';
 import bonus01 from '../assets/images/bonus-01-planejamento.webp';
-import bonus02 from '../assets/images/bonus-02-aulas.webp';
 import bonus03 from '../assets/images/bonus-03-turma-mista.webp';
 import bonus04 from '../assets/images/bonus-04-evolucao.webp';
 import bonus05 from '../assets/images/bonus-05-ficha.webp';
@@ -31,12 +30,12 @@ const BONUSES: BonusItem[] = [
   },
   {
     numberString: '02',
-    name: 'Aulas Montadas: 30 aulas de 1 hora',
-    shortName: '30 aulas montadas',
-    desc: 'Do aquecimento ao jogo final, na sequência certa. É só abrir e seguir.',
+    name: 'Renovação de Aulas Prontas',
+    shortName: 'Renovação de aulas',
+    desc: 'O app renova suas aulas sozinho e nunca repete o que você já deu. Sempre tem aula nova pra turma não enjoar.',
     originalPrice: 'R$ 27',
-    icon: '📋',
-    image: bonus02,
+    isNew: true,
+    icon: '🔄',
   },
   {
     numberString: '03',
