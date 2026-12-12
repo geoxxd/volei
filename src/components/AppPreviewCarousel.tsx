@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import tela1 from '../assets/images/app/tela-1-inicio.webp';
+import tela1a from '../assets/images/app/tela-1a-fundamentos.webp';
+import tela1b from '../assets/images/app/tela-1b-home.webp';
 import tela2 from '../assets/images/app/tela-2-aquecimento.webp';
 import tela3 from '../assets/images/app/tela-3-como-fazer.webp';
 import tela4c from '../assets/images/app/tela-4c-side-out.webp';
@@ -17,6 +19,8 @@ interface SlideItem {
 // Todas as telas são exibidas dentro da mesma moldura de celular (mesmo tamanho).
 const SLIDES: SlideItem[] = [
   { id: 1, src: tela1, alt: 'Tela inicial do app Código da Areia, com 240 exercícios para treinar na areia' },
+  { id: 8, src: tela1a, alt: 'Tela do app com os fundamentos do vôlei de praia: saque, recepção, levantamento, ataque, bloqueio e defesa' },
+  { id: 9, src: tela1b, alt: 'Tela do app com busca, montar aula de 60 min, filtro por nível e exercícios de preparação' },
   { id: 2, src: tela2, alt: 'Lista de exercícios de aquecimento, organizada por nível' },
   { id: 3, src: tela3, alt: 'Exercício aberto com a aba Como fazer: objetivo, como montar e passo a passo' },
   { id: 4, src: tela4c, alt: 'Exercício de side-out completo (recepção, toque e ataque) com o desenho animado da quadra' },
