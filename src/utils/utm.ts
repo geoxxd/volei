@@ -20,6 +20,10 @@ export function lerLeadIdUtmify(): string | null {
       localStorage.getItem('lead-kwai');
     if (!raw) return null;
     const parsed = JSON.parse(raw);
+    const activePixelId = (window as Window & { pixelId?: string }).pixelId;
+    if (activePixelId && parsed?.pixelId && parsed.pixelId !== activePixelId) {
+      return null;
+    }
     return typeof parsed?._id === 'string' && parsed._id ? parsed._id : null;
   } catch {
     return null;
