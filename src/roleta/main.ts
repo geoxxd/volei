@@ -131,7 +131,7 @@ function montar(): void {
   const linkDesconto = buildUrlWithParams(LINKS.CHECKOUT_15);
   const linkNormal = buildUrlWithParams(LINKS.CHECKOUT_24);
   cta.href = linkDesconto;
-  // Mesmo cuidado dos botões da landing: espera o IC da Lowtrack sair antes de abrir o checkout.
+  // Garante o Lead ID da UTMify anexado ao link no momento do clique.
   cta.addEventListener('click', irParaCheckout);
 
   let girou = false;

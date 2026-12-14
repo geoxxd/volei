@@ -11,7 +11,7 @@ interface PricingProps {
 export const Pricing: React.FC<PricingProps> = ({ onOpenUpsell }) => {
   const { garantiaDias, cardsClicaveis } = useVariante();
   // O HTML vem pré-renderizado sem os parâmetros do anúncio; eles entram
-  // no link assim que a página carrega no celular (para a Lowtrack rastrear).
+  // no link assim que a página carrega no celular (e são revalidados no clique para a UTMify).
   const [checkout24Url, setCheckout24Url] = useState<string>(LINKS.CHECKOUT_24);
   useEffect(() => {
     setCheckout24Url(buildUrlWithParams(LINKS.CHECKOUT_24));
